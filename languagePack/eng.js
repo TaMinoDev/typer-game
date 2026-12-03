@@ -16,7 +16,7 @@ const directory = {
     "right-label": "Right: ",
     "wrong-label": "Wrong: ",
     "reached-label": "Reached: ",
-    "speed-label": "ZPS: ",
+    "speed-label": "SPS: ",
     "explain-title": "Symbols per second",
     "mistakes-details": "All Mistakes",
     "mistakes-summary": "All Mistakes",
