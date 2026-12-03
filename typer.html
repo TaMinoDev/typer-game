@@ -113,6 +113,7 @@
         </select>
     </div>
     <script data-lang-src="many_words" src="list/many_words_de.js"></script>
+    <script data-lang-src="many_words" src="list/many_words_en.js"></script>
     <script>
         const textDiv = document.getElementById('textDiv');
         const feedbackSpan = document.getElementById('feedback');
@@ -136,6 +137,10 @@
             time: 0, // ms
             errors: [],
         };
+        let lists = {
+            en: enList,
+            de: deList
+        }
         let words = [];
         let mayReaload = true;
 
@@ -168,6 +173,8 @@
                 translator.value = 'eng';
                 mayReaload = false;
 
+                words = lists.en;
+
                 setTimeout(() => {
                     mayReaload = true;
                 },3000);
@@ -183,11 +190,8 @@
                     groups["Words"] = words;
                 },500);
             } else if(location.search === '?ger' || location.search === '') {
-                const block = document.createElement('script');
-                block.src = 'list/many_words_de.js';
-                document.body.appendChild(block);
+                words = lists.de;
 
-                words = deList;
                 groups["Einzelne Wörter"] = words;
             }
         }
@@ -374,7 +378,9 @@
             if(score.errors.length === 0) {
                 document.querySelector('details.mistakes').style.display = 'none';
             }
-            translate();
+            if(location.search === '?eng') {
+                translate();
+            }
         }
 
         translator.oninput = () => {
