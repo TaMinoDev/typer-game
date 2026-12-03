@@ -1,4 +1,4 @@
-words = [
+enList = [
     "text",
     "normal",
     "forgetful",
