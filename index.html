@@ -172,6 +172,9 @@
 
         function importTranslation() {
             if(location.search === '?eng') {
+                const translateBlock = document.createElement('script');
+                translateBlock.src = 'languagePack/eng.js';
+                document.body.appendChild(translateBlock);
                 console.log('Your are now in the English version of Typer');
 
                 translator.value = 'eng';
