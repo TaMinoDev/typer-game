@@ -112,8 +112,8 @@
             <option value="eng">English - English</option>
         </select>
     </div>
-    <script data-lang-src="many_words" src="list/many_words_de.js?v=2"></script>
-    <script data-lang-src="many_words" src="list/many_words_en.js?v=2"></script>
+    <script data-lang-src="many_words" src="list/many_words_de.js"></script>
+    <script data-lang-src="many_words" src="list/many_words_en.js"></script>
     <script>
         const textDiv = document.getElementById('textDiv');
         const feedbackSpan = document.getElementById('feedback');
@@ -155,6 +155,14 @@
             "Vokabeln abschreiben": "",
         };
         let possible = [];
+        const engGroupNames = {
+            "Einzelne Wörter": "Words",
+            "Einzelne Wörter aus ganzen Sätzen": "Words from whole sentences",
+            "Ganze Sätze": "Whole sentences",
+            "Zufällige Zeichen": "Random letters",
+            "Text abschreiben": "Rewrite Text",
+            "Vokabeln abschreiben": "Vokabeln abschreiben",
+        }
 
         window.onload = () => {
             if(localStorage.getItem('typer-text')) {
@@ -164,10 +172,6 @@
 
         function importTranslation() {
             if(location.search === '?eng') {
-                const block = document.createElement('script');
-                block.src = 'languagePack/eng.js';
-                document.body.appendChild(block);
-
                 console.log('Your are now in the English version of Typer');
 
                 translator.value = 'eng';
@@ -211,12 +215,12 @@
             mode = document.querySelector('select') ? document.querySelector('select').value : mode;
             goal = document.getElementById('goaler') ? Number(document.getElementById('goaler').value) : goal;
 
-            if(mode === 'Text abschreiben') {
+            if(mode === 'Text abschreiben' || mode === engGroupNames['Text abschreiben']) {
                 possible = document.getElementById('textInput').value.split(/[\.,\n ]/);
                 localStorage.setItem('typer-text',document.getElementById('textInput').value);
                 txtIndex = 0;
                 goal = possible.length;
-            } else if(mode === 'Vokabeln abschreiben') {
+            } else if(mode === 'Vokabeln abschreiben' || mode === engGroupNames['Vokabeln abschreiben']) {
                 possible = document.getElementById('textInput').value.split(';');
                 localStorage.setItem('typer-text',document.getElementById('textInput').value);
                 txtIndex = 0;
@@ -244,8 +248,11 @@
             setted = true;
             mode = document.querySelector('select') ? document.querySelector('select').value : mode;
             goal = NaN;
-            if(mode === 'Text abschreiben') {
+            if(mode === 'Text abschreiben' || mode === engGroupNames['Text abschreiben']) {
                 possible = groups["Einzelne Wörter"];
+                if(location.search === '?eng') {
+                    possible = engGroupNames['Einzelne Wörter'];
+                }
             } else {
                 possible = groups[mode];
             }
@@ -256,13 +263,13 @@
 
         function load() {
             index = 0;
-            if(mode === 'Zufällige Zeichen') {
+            if(mode === 'Zufällige Zeichen' || mode === engGroupNames['Zufällige Zeichen']) {
                 text = possible = getSymbols();
                 console.log(text)
-            } else if(mode === 'Text abschreiben') {
+            } else if(mode === 'Text abschreiben' || mode === engGroupNames['Text abschreiben']) {
                 text = possible[txtIndex];
                 txtIndex++;
-            } else if(mode === "Vokabeln abschreiben") {
+            } else if(mode === "Vokabeln abschreiben" || mode === engGroupNames["Vokabeln abschreiben"]) {
                 text = possible[random(0,possible.length-1)];
             } else {
                 text = possible[random(0,possible.length-1)];
