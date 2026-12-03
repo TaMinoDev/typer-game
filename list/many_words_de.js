@@ -1,4 +1,4 @@
-let words = [
+deList = [
     "Text",
     "normal",
     "vergesslich",
