@@ -5,7 +5,8 @@ html {
     align-items: baseline;
     justify-content: center;
     background: linear-gradient(var(--gradient-angle), red, orange);
-    height: 100vh;
+    height: 200vh;
+    scrollbar-width: none;
     animation: infinite forwards 120s bg;
     transition: 5s;
 }
@@ -114,4 +115,16 @@ select option {
     color: black;
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+}
+
+.head {
+    display: grid;
+    grid-template-columns: 1fr 9fr;
+    align-items: center;
+    gap: 10px;
 }
