@@ -22,7 +22,9 @@ const directory = {
     "mistakes-summary": "All Mistakes",
     "restart-btn": "Again?",
     "textInput": "Write text or Vocabular splitted by ;",
-    "aniLabel": "Play background-animation"
+    "aniLabel": "Play background-animation",
+    "settings": "Settings",
+    "favicon": "favicons/favicon_en.png"
 };
 
 function $$(query) {
@@ -51,6 +53,11 @@ function translate() {
         node.remove();
         document.body.appendChild(block);
     });
+
+    $$('*[data-lang-href]').forEach(node => {
+        node.href = directory[node.dataset.langHref];
+    });
+
     updateGroups();
 }
 
