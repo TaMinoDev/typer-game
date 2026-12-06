@@ -131,7 +131,7 @@
         <span id="feedback"></span>
     </div>
     <div class="start">
-        <h1 data-lang="header">Typer<br>Geschwindigkeit beim Schreiben<small><sup>V 1.5</sup></small></h1>
+        <h1 data-lang="header">Typer<br>Geschwindigkeit beim Schreiben<small><sup>V 1.10</sup></small></h1>
         <h3 data-lang="subheader">Miss und Trainiere deine Schreibgeschwindigkeit!</h3>
         <button data-lang="start-btn" onclick="setUp()">Starten</button>
         <select>
@@ -220,7 +220,7 @@
         function importTranslation() {
             if(location.search === '?eng') {
                 const translateBlock = document.createElement('script');
-                translateBlock.src = 'languagePack/eng.js';
+                translateBlock.src = 'languagePack/eng.js?v=1226';
                 document.body.appendChild(translateBlock);
                 console.log('Your are now in the English version of Typer');
 
