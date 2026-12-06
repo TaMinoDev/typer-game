@@ -106,3 +106,20 @@ ctx.strokeStyle = 'black';
 ctx.lineWidth = 5
 ctx.strokeText('t_',canvas.width/2,canvas.height/2);
 ```
+
+- `favicon.png`
+```
+ctx.fillStyle = 'black';
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.textBaseline = 'middle';
+ctx.textAlign = 'center';
+
+ctx.fillStyle = 'black';
+ctx.font = 'bold 145px monospace';
+ctx.fillText('t_',canvas.width/2,canvas.height/2);
+
+ctx.strokeStyle = 'white';
+ctx.lineWidth = 5
+ctx.strokeText('t_',canvas.width/2,canvas.height/2);
+```
