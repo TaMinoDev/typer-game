@@ -48,10 +48,22 @@ function translate() {
     });
 
     $$('*[data-lang-src]').forEach(node => {
-        const block = document.createElement('script');
-        block.src = directory[node.dataset.langSrc];
-        node.remove();
-        document.body.appendChild(block);
+        if(node.tagName === 'SCRIPT') {
+            const block = document.createElement('script');
+            block.src = directory[node.dataset.langSrc];
+            node.remove();
+            document.body.appendChild(block);
+        } else {
+            console.log(node);
+            if(node) {
+                node.src = directory[node.dataset.langSrc];
+            } else {
+                const block = document.createElement('img');
+                block.src = directory[node.dataset.langSrc];
+                block.className = 'logo';
+                document.body.querySelector('.head').prepend(block);
+            }
+        }
     });
 
     $$('*[data-lang-href]').forEach(node => {
