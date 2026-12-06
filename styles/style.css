@@ -1,0 +1,117 @@
+html {
+    background-color: grey;
+    padding: 5vw;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    background: linear-gradient(var(--gradient-angle), red, orange);
+    height: 100vh;
+    animation: infinite forwards 120s bg;
+    transition: 5s;
+}
+
+body {
+    align-items: baseline;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: x-large;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    background-color: rgba(255, 255, 255, 0.25);
+    scroll-behavior: smooth;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.mistakes {
+    color: white;
+    background-color: rgba(255, 174, 0, 0.75);
+    border: 1px solid black;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+.main {
+    display: block;
+}
+
+#feedback,
+#textDiv {
+    font-size: medium;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+mark {
+    background-color: white;
+}
+
+@property --gradient-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes bg {
+    0% {
+        --gradient-angle: 0deg;
+    }
+
+    100% {
+        --gradient-angle: 360deg;
+    }
+}
+
+button,
+select,
+select option,
+input,
+select:focus,
+textarea {
+    border: none;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    background-color: rgba(255, 255, 255, 0.5);
+    padding: 5px;
+    border-radius: 5px;
+    outline: none
+}
+
+select option {
+    appearance: base-select;
+}
+
+textarea {
+    width: stretch;
+    min-height: 15vh;
+}
+
+.settings span,
+.settings label {
+    font-size: 15px;
+}
+
+input[type="checkbox"] {
+    border-radius: 50%;
+    background-color: red;
+    border: 1px solid black;
+    appearance: none;
+    width: 3vh;
+    height: 3vh;
+}
+
+input[type="checkbox"]:checked {
+    border-radius: 50%;
+    background-color: lime;
+    border: 1px solid black;
+    appearance: none;
+}
+
+select option {
+    appearance: none;
+    background-color: rgba(245, 245, 245, 0.295);
+    color: black;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
