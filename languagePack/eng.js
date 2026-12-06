@@ -20,7 +20,9 @@ const directory = {
     "explain-title": "Symbols per second",
     "mistakes-details": "All Mistakes",
     "mistakes-summary": "All Mistakes",
-    "restart-btn": "Again?"
+    "restart-btn": "Again?",
+    "textInput": "Write text or Vocabular splitted by ;",
+    "aniLabel": "Play background-animation"
 };
 
 function $$(query) {
@@ -29,6 +31,7 @@ function $$(query) {
 
 function translate() {
     document.querySelector('html').style.background = 'linear-gradient(var(--gradient-angle), blue, cyan)';
+    bgColors = ['blue','cyan'];
 
     $$('*[data-lang]').forEach(node => {
         node.innerText = directory[node.dataset.lang];
@@ -61,7 +64,7 @@ function updateGroups() {
         "Whole sentences": 'Let\'s write this sentence.,You can\'t imagin how easy the english grammar is.,The German language can be diffucult.,Is anyone even listining to radio anymore?,May I go on the toilet please?,To write something can be boring.,What\'s that behind your ear?,I\'m trapped in a Word World!,You reached the end. (no you don\'t)'.split(','),
         "Random letters": 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890.-,'.split(''),
         "Rewrite Text": "",
-        "Vokabeln abschreiben": "",
+        "Rewrite vocables": "",
     };
     for(n in nGroup) {
         groups[n] = nGroup[n];
@@ -70,4 +73,4 @@ function updateGroups() {
 }
 
 translate();
-console.log('loaded');
+console.log('loaded English');
