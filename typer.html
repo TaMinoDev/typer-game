@@ -82,6 +82,47 @@
         select option {
             appearance: base-select;
         }
+
+        textarea {
+            width: stretch;
+            min-height: 15vh;
+        }
+
+        .keyboard {
+            position: fixed;
+            bottom: 0px;
+            left: 0px;
+            width: 100%;
+            height: fit-content;
+        }
+
+        .settings span, .settings label{
+            font-size: 3vh;
+        }
+
+        input[type="checkbox"] {
+            border-radius: 50%;
+            background-color: red;
+            border: 1px solid black;
+            appearance: none;
+            width: 3vh;
+            height: 3vh;
+        }
+
+        input[type="checkbox"]:checked {
+            border-radius: 50%;
+            background-color: lime;
+            border: 1px solid black;
+            appearance: none;
+        }
+
+        select option {
+            appearance: none;
+            background-color: rgba(245, 245, 245, 0.295);
+            color: black;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
     </style>
 </head>
 <body>
@@ -105,13 +146,16 @@
         <button onclick="freeStyle()">Free Style</button>
         <br>
         <hr>
-        <textarea id="textInput"></textarea>
+        <textarea data-lang-placeholder="textInput" placeholder="Schreibe hier einen Text oder VOkabeln getrennt durch ;" id="textInput"></textarea>
         <br>
-        <span>Translation Options</span>
-        <select id="translator">
-            <option value="ger">Deutsch - German</option>
-            <option value="eng">English - English</option>
-        </select>
+        <div class="settings">
+            <span>Translation Options</span>
+            <select id="translator">
+                <option value="ger">Deutsch - German</option>
+                <option value="eng">English - English</option>
+            </select>
+            <input type="checkbox" id="aniSwitch" checked><label data-lang="aniLabel">Hintergrund Animation spielen</label>
+        </div>
     </div>
     <script data-lang-src="many_words" src="list/many_words_de.js"></script>
     <script data-lang-src="many_words" src="list/many_words_en.js"></script>
@@ -120,6 +164,7 @@
         const feedbackSpan = document.getElementById('feedback');
         const textInput = document.getElementById('textInput');
         const translator = document.getElementById('translator');
+        const aniSwitch = document.getElementById('aniSwitch');
 
         let text = '';
         let index = 0;
@@ -144,6 +189,7 @@
         }
         let words = [];
         let mayReaload = true;
+        let bgColors = ['red','orange'];
 
         const keys = ['Home','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Clear','End','PageDown','Insert','Delete','Shift','Control','Tab','Backspace','Enter','ContextMenu','AltGraph','Escape','F1','F2','F3','F4','F5','F6','F7','F8','F9','F10','Pause','PageUp','CapsLock','Entf','Alt','Dead'];
         const speacialLetters = ['é','è','á','à','ó','ò','ú','ù','í','ì'];
@@ -162,7 +208,7 @@
             "Ganze Sätze": "Whole sentences",
             "Zufällige Zeichen": "Random letters",
             "Text abschreiben": "Rewrite Text",
-            "Vokabeln abschreiben": "Vokabeln abschreiben",
+            "Vokabeln abschreiben": "Rewrite vocables",
         }
 
         window.onload = () => {
@@ -269,7 +315,6 @@
             index = 0;
             if(mode === 'Zufällige Zeichen' || mode === engGroupNames['Zufällige Zeichen']) {
                 text = possible = getSymbols();
-                console.log(text)
             } else if(mode === 'Text abschreiben' || mode === engGroupNames['Text abschreiben']) {
                 text = possible[txtIndex];
                 txtIndex++;
@@ -399,6 +444,31 @@
                 location.search = translator.value;
             }
         }
+
+        aniSwitch.oninput = () => {
+            localStorage.setItem('noAnimation',aniSwitch.checked === true ? false : true);
+            updateAnimationState();
+        }
+
+        
+        async function updateAnimationState() {
+            aniSwitch.checked = localStorage.getItem('noAnimation') === 'true' ? false : true;
+
+            if(localStorage.getItem('noAnimation') === 'true' && document.styleSheets[0].cssRules[7].name === 'bg') {
+                document.styleSheets[0].deleteRule(7);
+                let string = bgColors.join(',');
+                document.styleSheets[0].cssRules[0].style.background = `linear-gradient(0deg, ${string})`;
+                console.log('stoped animation');
+            } else {
+                console.log('play animation');
+                if(document.styleSheets[0].cssRules[7].name !== 'bg') {
+                    console.log('reload');
+                    setTimeout(location.reload(),2000);
+                }
+            }
+        }
+
+        updateAnimationState();
 
         importTranslation();
     </script>
