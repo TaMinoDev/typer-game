@@ -32,8 +32,11 @@ function $$(query) {
 }
 
 function translate() {
-    document.querySelector('html').style.background = 'linear-gradient(var(--gradient-angle), blue, cyan)';
+    toast('translating stared!','Typer - Translater')
+    document.body.style.background = 'linear-gradient(var(--gradient-angle), blue, cyan)';
+    toast('loading Colors!','Typer - Translater')
     bgColors = ['blue','cyan'];
+    toast('loading translations!','Typer - Translater');
 
     $$('*[data-lang]').forEach(node => {
         node.innerText = directory[node.dataset.lang];
@@ -74,6 +77,7 @@ function translate() {
 }
 
 function updateGroups() {
+    toast('loading Words!','Typer - Translater');
     for(g in groups) {
         delete groups[g];
     }
@@ -92,4 +96,6 @@ function updateGroups() {
 }
 
 translate();
+updateAnimationState();
+toast('translated!','Typer - Translater');
 console.log('loaded English');
