@@ -26,7 +26,7 @@ let lists = {
     de: deList
 }
 let words = [];
-let mayReaload = true;
+let mayReload = true;
 let bgColors = ['red', 'orange'];
 
 const keys = ['Home', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Clear', 'End', 'PageDown', 'Insert', 'Delete', 'Shift', 'Control', 'Tab', 'Backspace', 'Enter', 'ContextMenu', 'AltGraph', 'Escape', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'Pause', 'PageUp', 'CapsLock', 'Entf', 'Alt', 'Dead'];
@@ -53,9 +53,13 @@ window.onload = () => {
     if (localStorage.getItem('typer-text')) {
         textInput.value = localStorage.getItem('typer-text');
     }
+    setTimeout(() => {
+        mayReload = true;
+    },500);
 }
 
 function importTranslation() {
+    toast('importing translation data!','Typer-Translator');
     if (location.search === '?eng') {
         const translateBlock = document.createElement('script');
         translateBlock.src = 'languagePack/eng.js';
@@ -63,12 +67,12 @@ function importTranslation() {
         console.log('Your are now in the English version of Typer');
 
         translator.value = 'eng';
-        mayReaload = false;
+        mayReload = false;
 
         words = lists.en;
 
         setTimeout(() => {
-            mayReaload = true;
+            mayReload = true;
         }, 2000);
 
         setTimeout(() => {
@@ -121,7 +125,7 @@ function setUp() {
     textDiv.innerHTML = '';
 
     load();
-    document.querySelector('div.start')?.remove();
+    document.querySelector('div.start').style.display =  'none';
 }
 
 function freeStyle() {
@@ -136,6 +140,7 @@ function freeStyle() {
     setted = true;
     mode = document.querySelector('select') ? document.querySelector('select').value : mode;
     goal = NaN;
+    toast('Use the "tab"-key to stop and see the results!','Pro-Tipp');
     if (mode === 'Text abschreiben' || mode === engGroupNames['Text abschreiben']) {
         possible = groups["Einzelne Wörter"];
         if (location.search === '?eng') {
@@ -267,7 +272,7 @@ function showEnd() {
                 ${score.errors.join('<br><br>')}    
             </details>
             <br>
-            <button onclick="location.reload()" data-lang="restart-btn">Nochmal?</button>
+            <button onclick="again()" data-lang="restart-btn">Nochmal?</button>
             `;
     if (score.errors.length === 0) {
         document.querySelector('details.mistakes').style.display = 'none';
@@ -278,7 +283,7 @@ function showEnd() {
 }
 
 translator.oninput = () => {
-    if (mayReaload === true && confirm('Do you wonna reload to another language?')) {
+    if (mayReload === true && confirm('Do you wonna reload to another language?')) {
         location.search = translator.value;
     }
 }
@@ -291,20 +296,72 @@ aniSwitch.oninput = () => {
 
 async function updateAnimationState() {
     aniSwitch.checked = localStorage.getItem('noAnimation') === 'true' ? false : true;
+    console.log('Switch: ' + aniSwitch.checked);
 
-    if (localStorage.getItem('noAnimation') === 'true' && document.styleSheets[0].cssRules[7].name === 'bg') {
-        document.styleSheets[0].deleteRule(7);
+    if (localStorage.getItem('noAnimation') === 'true' && document.styleSheets[0].cssRules[8].name === 'bg') {
+        document.styleSheets[0].deleteRule(8);
         let string = bgColors.join(',');
-        document.styleSheets[0].cssRules[0].style.background = `linear-gradient(0deg, ${string})`;
+        document.body.style.background = `linear-gradient(0deg, ${string})`;
         console.log('stoped animation');
     } else {
         console.log('play animation');
-        if (document.styleSheets[0].cssRules[7].name !== 'bg') {
+        if (document.styleSheets[0].cssRules[8].name !== 'bg' && mayReload === true) {
             console.log('reload');
-            setTimeout(location.reload(), 2000);
+            setTimeout(() => {
+                location.reload();
+            }, 2000);
         }
     }
 }
+
+function again() {
+    document.querySelector('div.start').style.display = '';
+    textDiv.innerHTML = '';
+    feedbackSpan.innerHTML = '';
+    setted = false;
+    contin = false;
+    toast('setting typer up','Ready?');
+}
+
+function toast(msg,title = 'von Typer') {
+    const t = document.createElement('span');
+    t.className = 'toast';
+    t.innerHTML = `<b>${title}</b><hr><span>${msg}</span>`;
+    document.querySelector('.toast-area').prepend(t);
+    setTimeout(() => {
+        t.remove();
+    },5000);
+}
+
+const lr = location.reload;
+location.reload = function(...args) {
+    if(confirm('Reload?') === true) {
+        lr.apply(...args)
+    }
+}
+
+if(localStorage.getItem('fast-reloads') && Number(localStorage.getItem('fast-reloads')) >= 3) {
+    alert('Emergency-Break-System (ERS) stooped reload loop!');
+    location.reload = function() {
+        console.trace();
+        console.log('ERS - blocked Reload');
+    }
+    alert('Disabling "location.reload()"!');
+    console.warn('Disabling location.reload()');
+    window.addEventListener('beforeunload',function (e) {
+        console.log(e);
+        console.trace();
+        e.preventDefault();
+    })
+}
+
+if(localStorage.getItem('fast-reloads')){
+    localStorage.setItem('fast-reloads',Number(localStorage.getItem('fast-reloads'))+1);
+}
+
+setTimeout(() => {
+    localStorage.setItem('fast-reloads',0);
+},5000);
 
 updateAnimationState();
 
