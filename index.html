@@ -8,40 +8,43 @@
     <link rel="stylesheet" href="styles/style.css">
 </head>
 <body>
-    <div class="main">
-        <div id="textDiv"></div>
-        <span id="feedback"></span>
-    </div>
-    <div class="start">
-        <div class="head">
-            <img class="logo" data-lang-src="favicon" src="favicons/favicon_de.png"><h1 data-lang="header">Typer<br>Geschwindigkeit beim Schreiben</h1>
+    <div class="base">
+        <div class="main">
+            <div id="textDiv"></div>
+            <span id="feedback"></span>
         </div>
-        <h3 data-lang="subheader">Miss und Trainiere deine Schreibgeschwindigkeit!</h3>
-        <button data-lang="start-btn" onclick="setUp()">Starten</button>
-        <select>
-            <option data-lang="option-1">Einzelne Wörter</option>
-            <option data-lang="option-2">Ganze Sätze</option>
-            <option data-lang="option-3">Einzelne Wörter aus ganzen Sätzen</option>
-            <option data-lang="option-4">Zufällige Zeichen</option>
-            <option data-lang="option-5">Text abschreiben</option>
-            <option data-lang="option-6">Vokabeln abschreiben</option>
-        </select>
-        <input id="goaler" type="number" min="1" value="5" data-lang-placeholder="goaler" placeholder="Anzahl">
-        <button onclick="freeStyle()">Free Style</button>
-        <br>
-        <hr>
-        <textarea data-lang-placeholder="textInput" placeholder="Schreibe hier einen Text oder Vokabeln getrennt durch ;" id="textInput"></textarea>
-        <br>
-        <details class="settings" open>
-            <summary data-lang="settings">Einstellungen</summary>
-            <span>Translation Options</span>
-            <select id="translator">
-                <option value="ger">Deutsch - German</option>
-                <option value="eng">English - English</option>
+        <div class="start">
+            <div class="head">
+                <img class="logo" data-lang-src="favicon" src="favicons/favicon_de.png"><h1 data-lang="header">Typer<br>Geschwindigkeit beim Schreiben</h1>
+            </div>
+            <h3 data-lang="subheader">Miss und Trainiere deine Schreibgeschwindigkeit!</h3>
+            <button data-lang="start-btn" onclick="setUp()">Starten</button>
+            <select>
+                <option data-lang="option-1">Einzelne Wörter</option>
+                <option data-lang="option-2">Ganze Sätze</option>
+                <option data-lang="option-3">Einzelne Wörter aus ganzen Sätzen</option>
+                <option data-lang="option-4">Zufällige Zeichen</option>
+                <option data-lang="option-5">Text abschreiben</option>
+                <option data-lang="option-6">Vokabeln abschreiben</option>
             </select>
-            <input type="checkbox" id="aniSwitch" checked><label data-lang="aniLabel">Hintergrund Animation spielen</label>
-        </details>
+            <input id="goaler" type="number" min="1" value="5" data-lang-placeholder="goaler" placeholder="Anzahl">
+            <button onclick="freeStyle()">Free Style</button>
+            <br>
+            <hr>
+            <textarea data-lang-placeholder="textInput" placeholder="Schreibe hier einen Text oder Vokabeln getrennt durch ;" id="textInput"></textarea>
+            <br>
+            <details class="settings" open>
+                <summary data-lang="settings">Einstellungen</summary>
+                <span>Translation Options</span>
+                <select id="translator">
+                    <option value="ger">Deutsch - German</option>
+                    <option value="eng">English - English</option>
+                </select>
+                <input type="checkbox" id="aniSwitch" checked><label data-lang="aniLabel">Hintergrund Animation spielen</label>
+            </details>
+        </div>
     </div>
+    <div class="toast-area"></div>
     <script data-lang-src="many_words" src="list/many_words_de.js"></script>
     <script data-lang-src="many_words" src="list/many_words_en.js"></script>
     <script src="scripts/main.js"></script>
