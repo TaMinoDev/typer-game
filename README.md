@@ -1,6 +1,5 @@
 # typer-game
-Train to write fast and correctly while having a little challenge or just messure how fast you are typing
----
+**Train to write fast and correctly while having a little challenge or just messure how fast you are typing**
 In this Game like programm you can messure how fast you can type.
 You can also train your speed with over 250 different Words for 2 Languages (German, English).
 
