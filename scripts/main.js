@@ -192,6 +192,13 @@ document.addEventListener('keydown', function (e) {
             draw();
             score.right++;
             score.trys++;
+            let ctx = e.code.split('');
+            let result = 0;
+            ctx = ctx.map(c => {
+                let r = c.charCodeAt(0);
+                result += r;
+            });
+            playTone('square',result,0.25);
         } else if (keys.includes(e.key) === false || speacialLetters.includes(text.split('')[index]) && deadKey === true) {
             deadKey = false;
             console.log('wrong');
@@ -199,6 +206,7 @@ document.addEventListener('keydown', function (e) {
             score.wrong++;
             score.errors.push(`"${e.key}" != "${text}"`);
             score.trys++;
+            playTone('sawtooth',50,1);
         }
         if (e.key === 'Tab') {
             showEnd();
@@ -283,6 +291,7 @@ function showEnd() {
 }
 
 translator.oninput = () => {
+    playTone('square',250,1,0.5);
     if (mayReload === true && confirm('Do you wonna reload to another language?')) {
         location.search = translator.value;
     }
@@ -336,8 +345,9 @@ function toast(msg,title = 'von Typer') {
 const lr = location.reload;
 location.reload = function(...args) {
     if(confirm('Reload?') === true) {
-        lr.apply(...args)
+        lr.apply(...args);
     }
+    playTone('square',250,1,0.5);
 }
 
 if(localStorage.getItem('fast-reloads') && Number(localStorage.getItem('fast-reloads')) >= 3) {
@@ -351,8 +361,52 @@ if(localStorage.getItem('fast-reloads') && Number(localStorage.getItem('fast-rel
     window.addEventListener('beforeunload',function (e) {
         console.log(e);
         console.trace();
+        playTone('square',250,1,0.5);
         e.preventDefault();
     })
+}
+
+let audCTX = null;
+
+function playTone(type = 'sine', frequency = 440, duration = 1, volume = 0.1, filterFreq = 1000) {
+    if(!audCTX) {
+        audCTX = new AudioContext();
+    }
+    if(audCTX.state === 'suspended') {
+        audCTX.resume();
+    }
+
+    let now = audCTX.currentTime;
+
+    const osc = audCTX.createOscillator();
+    osc.type = type; // 'sine', 'square', 'sawtooth', 'triangle'
+    osc.frequency.setValueAtTime(frequency, audCTX.currentTime);
+
+    const filter = audCTX.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(filterFreq, audCTX.currentTime);
+
+    const gainNode = audCTX.createGain();
+    gainNode.gain.setValueAtTime(volume, audCTX.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.00001, audCTX.currentTime + duration);
+
+    osc.connect(filter);
+    filter.connect(gainNode);
+    gainNode.connect(audCTX.destination);
+
+    osc.start(now);
+    osc.stop(audCTX.currentTime + duration);
+
+    OscillatorNode.onended = () => {
+        OscillatorNode.disconnect();
+        gainNode.disconnect();
+    }
+}
+
+function dev() {
+    if(confirm('Do you really wonna activate the DEVELOPER MODE?',false)) {
+        alert('The whole fcking code is on GitHub what could I hide?!');
+    }
 }
 
 if(localStorage.getItem('fast-reloads')){
