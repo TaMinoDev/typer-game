@@ -84,7 +84,7 @@ function updateGroups() {
     let nGroup = {
         "Words": words,
         "Words from whole sentences": 'To write a Text or an Poem can be difficult if you don\'t know what do you wonna write and if you don\'t write interessting stuff fewer people will read your text'.split(' '),
-        "Whole sentences": 'Let\'s write this sentence.,You can\'t imagin how easy the english grammar is.,The German language can be diffucult.,Is anyone even listining to radio anymore?,May I go on the toilet please?,To write something can be boring.,What\'s that behind your ear?,I\'m trapped in a Word World!,You reached the end. (no you don\'t)'.split(','),
+        "Whole sentences": ['To write a text can be difficult if you do not have a clear topic.','Short sentences are often easier to read than long ones.','Many people drink coffee before they start typing.','A good headline makes the reader curious.','Sometimes I delete three paragraphs just to keep one word.','Checking your spelling at the end saves a lot of embarrassment.','Quiet rooms help some writers, while others prefer loud cafés.','Finding the right ending usually takes longer than writing the middle.','A blank page looks much bigger on a Monday morning.','Reading your draft out loud reveals awkward phrases right away.'],
         "Random letters": 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890.-,'.split(''),
         "Rewrite Text": "",
         "Rewrite vocables": "",
